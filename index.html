@@ -15,19 +15,20 @@ a.btn:active{transform:scale(.98)}a.top{border-color:var(--oro);box-shadow:0 0 0
 <div class="foto" id="foto"></div>
 <h1>Marco Gentile</h1>
 <p class="sub">Capire perché ci arrivi vicino e poi si allontana.<br>Scegli da dove partire.</p>
-<a class="btn top" id="sfida" data-base="https://realityarchitecture.it/sfida"><b>Togli il Freno in 7 Giorni</b><span>In pochi minuti al giorno trovi la frase che ti riporta sempre allo stesso punto, e impari ad allentarla.</span></a>
+<a class="btn top" id="breve" data-base="https://realityarchitecture.it/breve"><b>In regalo: quindici pagine de Lo Specchio</b><span>Riconosci la frase che ti riporta giù proprio quando le cose vanno bene. E stasera allenti il primo nodo, in una decina di minuti.</span></a>
+<a class="btn" id="sfida" data-base="https://realityarchitecture.it/sfida"><b>Togli il Freno in 7 Giorni</b><span>In pochi minuti al giorno trovi la frase che ti riporta sempre allo stesso punto, e impari ad allentarla.</span></a>
 <a class="btn" id="libro" data-base="https://realityarchitecture.it/lo-specchio"><b>Il libro: Lo Specchio</b><span>Leggilo a casa tua, quando vuoi.</span></a>
 <a class="btn" id="corso" data-base="https://www.realityarchitecture.it/oltre-il-mindset"><b>Corso gratuito: Oltre il Mindset</b><span>8 lezioni brevi, gratis: perché capire non basta e cosa fare nel momento vero.</span></a>
 <a class="btn" id="mappa" data-base="https://www.realityarchitecture.it/la-mappa-corso-completo"><b>La Mappa · il corso completo</b><span>Il percorso passo passo, da fare con i tuoi tempi.</span></a>
 <a class="btn" id="candidatura" data-base="https://www.realityarchitecture.it/candidatura"><b>Candidati per lavorare con me</b><span>Racconti la tua situazione e vediamo se è il momento giusto.</span></a>
-<p class="dm">Preferisci scrivermi? Rispondi a una storia o scrivi nei DM la parola <b>LIBRO</b>.</p>
+<p class="dm">Preferisci scrivermi? Rispondi a una storia o scrivi nei DM la parola <b>BREVE</b>.</p>
 </main>
 <script>
 // ?da=tt (TikTok) → utm_source=tiktok e r=tt-…; senza niente = instagram.
 // Attribuzione: ogni ingresso mette ?s=bio|storia|post|reel... nel link. Quiz: r=ig-<s> + utm. Candidatura: solo utm (utm_content=candidatura-<s>); Systeme li salva.
 var q=new URLSearchParams(location.search),s=(q.get('s')||'bio').replace(/[^a-z0-9-]/gi,'').slice(0,20)||'bio';
 var tt=(q.get('da')||q.get('utm_source')||'').toLowerCase().replace('tiktok','tt')==='tt',src=tt?'tiktok':'instagram',pre=tt?'tt-':'ig-';
-['sfida','libro','corso','mappa','candidatura'].forEach(function(id){var a=document.getElementById(id),b=a.getAttribute('data-base');
+['breve','sfida','libro','corso','mappa','candidatura'].forEach(function(id){var a=document.getElementById(id),b=a.getAttribute('data-base');
  if(b.indexOf('DA_INSERIRE')===0){a.style.opacity='.5';a.removeAttribute('href');return}
- var u=new URL(b);if(id==='quiz'||id==='libro')u.searchParams.set('r',pre+s);u.searchParams.set('utm_source',src);u.searchParams.set('utm_medium','organico');u.searchParams.set('utm_campaign',id==='sfida'?'sfida':id==='libro'?'libro':id==='mappa'?'la-mappa':id==='corso'?'oltre-il-mindset':'linkinbio');u.searchParams.set('utm_content',id+'-'+s);a.href=u.toString()});
+ var u=new URL(b);if(id==='quiz'||id==='libro')u.searchParams.set('r',pre+s);u.searchParams.set('utm_source',src);u.searchParams.set('utm_medium','organico');u.searchParams.set('utm_campaign',id==='breve'?'breve':id==='sfida'?'sfida':id==='libro'?'libro':id==='mappa'?'la-mappa':id==='corso'?'oltre-il-mindset':'linkinbio');u.searchParams.set('utm_content',id+'-'+s);a.href=u.toString()});
 </script></body></html>
